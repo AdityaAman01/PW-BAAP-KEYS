@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PW BAAP · Get your key</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{--gold:#e3a73f;--mono:ui-monospace,"SF Mono",Menlo,Roboto Mono,monospace;
+        --sans:"Segoe UI",Roboto,-apple-system,system-ui,sans-serif}
+  body{min-height:100vh;background:#05050a;color:#f2f2f7;font-family:var(--sans);
+       display:flex;align-items:center;justify-content:center;padding:24px 18px;position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(600px 420px at 50% 0%,rgba(139,92,246,.16),transparent 70%),
+               radial-gradient(500px 400px at 90% 100%,rgba(227,167,63,.08),transparent 70%)}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:22px 22px}
+  .wrap{position:relative;width:100%;max-width:420px;text-align:center}
+  .mark{width:74px;height:74px;margin:0 auto 18px;border-radius:21px;display:grid;place-items:center;
+    background:linear-gradient(160deg,#151318,#07070b 62%);border:1px solid #2a2731;
+    box-shadow:0 0 40px rgba(227,167,63,.2),inset 0 1px 0 rgba(255,255,255,.07)}
+  .mark svg{width:44px;height:44px}
+  h1{font-size:20px;font-weight:700;letter-spacing:.26em;text-indent:.26em}
+  .sub{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:#5b5b68;margin:9px 0 26px}
+  .card{background:linear-gradient(180deg,#0f0f16,#0b0b11);border:1px solid #1e1e28;border-radius:22px;
+    padding:20px 18px;margin-bottom:14px;text-align:left}
+  .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:#6a6a78;margin-bottom:12px;
+    display:flex;justify-content:space-between;align-items:center}
+  .chip{font-size:8.5px;letter-spacing:.14em;padding:4px 8px;border-radius:6px;
+    background:rgba(126,240,176,.12);color:#7ef0b0;border:1px solid rgba(126,240,176,.28)}
+  .key{font-family:var(--mono);font-size:25px;letter-spacing:.13em;text-align:center;padding:22px 10px;
+    border-radius:16px;background:#07070c;border:1px dashed rgba(227,167,63,.35);color:#f0cd8e;
+    word-break:break-all;user-select:all}
+  .btn{width:100%;border:none;border-radius:14px;padding:15px;font-size:14px;font-weight:600;
+    font-family:var(--sans);color:#241703;background:linear-gradient(135deg,#b9812a,#e3a73f 50%,#f5d089);
+    box-shadow:0 10px 26px rgba(227,167,63,.22);margin-top:12px;transition:transform .12s}
+  .btn:active{transform:scale(.975)}
+  .btn.ghost{background:#101018;border:1px solid #23232e;color:#d6d6e0;box-shadow:none;font-weight:500}
+  .rot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;
+    color:#5c5c6b;letter-spacing:.08em;margin-top:14px}
+  .rot b{color:#c9c9d6}
+  .note{font-size:11.5px;color:#5e5e6c;line-height:1.7;margin-top:14px;text-align:center}
+  .steps{display:flex;gap:8px;margin-bottom:6px}
+  .step{flex:1;padding:11px 9px;border-radius:12px;background:#0a0a10;border:1px solid #1c1c26;
+    font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:#5f5f6d;line-height:1.7}
+  .step b{display:block;color:#c9a7ff;font-size:10px;margin-bottom:4px}
+  .foot{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:#33333e;margin-top:22px}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:rgba(20,20,28,.97);
+    border:1px solid #2a2a38;padding:12px 18px;border-radius:12px;font-size:12px;opacity:0;
+    transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── app-only protection ── */
+  body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .lock{display:none;flex-direction:column;align-items:center;text-align:center}
+  .lock.on{display:flex}
+  .lock-ico{width:78px;height:78px;border-radius:22px;display:grid;place-items:center;margin-bottom:18px;
+    background:linear-gradient(160deg,#2a1116,#0a0a10);border:1px solid rgba(239,68,68,.35);
+    box-shadow:0 0 40px rgba(239,48,48,.25);font-size:30px}
+  .lock h2{font-size:19px;letter-spacing:.02em;margin-bottom:10px}
+  .lock p{font-size:12.5px;color:#8b8b9a;line-height:1.7;margin-bottom:16px;max-width:330px}
+  .lock b{color:#fff}
+  .send-btn{margin-top:6px}
+  .sent{display:none;margin-top:12px;font-family:var(--mono);font-size:11px;color:#7ef0b0;letter-spacing:.06em}
+  .sent.on{display:block}
+</style>
+</head>
+<body>
+<div class="wrap" id="appWrap">
+  <div class="mark">
+    <svg viewBox="0 0 100 100">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1">
+        <stop offset="0%" stop-color="#ffe9b3"/><stop offset="45%" stop-color="#edb757"/>
+        <stop offset="100%" stop-color="#a06a12"/></linearGradient></defs>
+      <text x="50" y="64" text-anchor="middle" font-family="sans-serif" font-size="42"
+            font-weight="800" letter-spacing="-2.5" fill="url(#g)">PW</text>
+      <rect x="30" y="72" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".7"/>
+    </svg>
+  </div>
+  <h1 id="brandName">PW BAAP</h1>
+  <div class="sub">FREE ACCESS KEY</div>
+
+  <div class="card">
+    <div class="lbl"><span>$ today_key</span><span class="chip" id="statusChip">ACTIVE</span></div>
+    <div class="key" id="keyBox">PWB-••••-••••</div>
+    <button class="btn" id="copyBtn">Copy key</button>
+    <div class="rot"><span>Refreshes in <b id="rotTimer">00:00:00</b></span><span id="todayDate"></span></div>
+  </div>
+
+  <div class="card">
+    <div class="lbl"><span>$ how_to_unlock</span></div>
+    <div class="steps">
+      <div class="step"><b>01</b>Copy the key above</div>
+      <div class="step"><b>02</b>Open the app</div>
+      <div class="step"><b>03</b>Paste &amp; unlock</div>
+    </div>
+    <p class="note">Each key gives <b>24 hours</b> of access from the moment you activate it.
+       After that, come back here for a fresh key. VIP keys are issued by the owner.</p>
+    <button class="btn ghost" id="tgBtn">Join our Telegram</button>
+  </div>
+
+  <button class="btn send-btn" id="sendKeyBtn">⚡ Send key to PW BAAP app</button>
+  <div class="sent" id="sentMsg">✓ Key sent to the app</div>
+  <div class="foot">POWERED BY PW BAAP · SECURE KEY SERVER</div>
+</div>
+<div class="wrap lock" id="lockScreen">
+  <div class="lock-ico">🔒</div>
+  <h2>Open this page inside the app</h2>
+  <p>This key page only works inside the <b>PW BAAP</b> app.<br>
+     <b>1.</b> Open the PW BAAP app &nbsp; <b>2.</b> Tap <b>Get free key</b> &nbsp; <b>3.</b> Your key opens automatically.</p>
+  <button class="btn" id="lockApp" style="display:none;margin-bottom:10px">Open the PW BAAP app</button>
+  <button class="btn" id="lockTg">Join Telegram for the app</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ════════════════════════════════════════
+   PASTE YOUR LINKS HERE
+   ════════════════════════════════════════ */
+const BRAND_NAME = 'PW BAAP';
+const TELEGRAM   = 'https://t.me/PWBAAP';
+/* ════════════════════════════════════════ */
+
+/* Same algorithm + seed as the app — do not change, or keys will not match. */
+const SEED = ['PWBAAP','2k26','ADITYA','NEBULA','9f31x'].join('|');
+
+function h32(str){
+  let h = 2166136261 >>> 0;
+  for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h,16777619) >>> 0; }
+  h ^= h >>> 13; h = Math.imul(h,2246822507) >>> 0; h ^= h >>> 16;
+  return h >>> 0;
+}
+function b36(n,len){
+  let s = (n>>>0).toString(36).toUpperCase();
+  while (s.length < len) s = '0' + s;
+  return s.slice(-len);
+}
+function dayStr(d){ return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function normalKey(day){
+  const d = day || dayStr(new Date());
+  return 'PWB-' + b36(h32(SEED+'|d|'+d),4) + '-' + b36(h32(SEED+'|k|'+d),4);
+}
+
+const $ = id => document.getElementById(id);
+$('brandName').textContent = BRAND_NAME;
+document.title = BRAND_NAME + ' · Get your key';
+
+function paint(){
+  const now = new Date();
+  $('keyBox').textContent = normalKey();
+  $('todayDate').textContent = now.toLocaleDateString();
+  const mid = new Date(now); mid.setHours(24,0,0,0);
+  let s = Math.max(0, Math.floor((mid - now)/1000));
+  const h = String(Math.floor(s/3600)).padStart(2,'0');
+  const m = String(Math.floor((s%3600)/60)).padStart(2,'0');
+  const sec = String(s%60).padStart(2,'0');
+  $('rotTimer').textContent = h+':'+m+':'+sec;
+  if (s <= 0) paint();
+}
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._x); t._x = setTimeout(()=>t.classList.remove('on'), 2000);
+}
+/* ── only runs inside the PW BAAP app ── */
+const IN_APP = !!window.PWAndroid;                       /* any PW BAAP build */
+const CAN_SEND = !!(window.PWAndroid && window.PWAndroid.receiveKey);
+if (!IN_APP) {
+  $('appWrap').style.display = 'none';
+  $('lockScreen').classList.add('on');
+  $('lockTg').onclick = () => { if (TELEGRAM) window.location.href = TELEGRAM; };
+  /* Android: jump straight back into the app that owns this page */
+  const APP_INTENT = 'intent://adityaaman01.github.io/PW-BAAP-KEYS/#Intent;scheme=https;package=com.pwbaap.study;end';
+  if (/android/i.test(navigator.userAgent)) {
+    const la = $('lockApp');
+    la.style.display = 'block';
+    la.onclick = () => {
+      try { window.location.href = APP_INTENT; } catch (e) {}
+      setTimeout(() => { if (TELEGRAM && !document.hidden) window.location.href = TELEGRAM; }, 1600);
+    };
+  }
+}
+
+if (!CAN_SEND) { $('sendKeyBtn').textContent = 'Copy key'; }
+$('sendKeyBtn').onclick = () => {
+  if (!CAN_SEND) { copyFallback(normalKey()); return; }
+  const k = normalKey();
+  try {
+    window.PWAndroid.receiveKey(k);
+    $('sentMsg').classList.add('on');
+    $('sendKeyBtn').textContent = '✓ Sent — check the app';
+  } catch (e) {
+    copyFallback(k);
+  }
+};
+
+async function copyFallback(k){
+  try { await navigator.clipboard.writeText(k); toast('Key copied'); }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=k; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); toast('Key copied');
+  }
+}
+
+$('copyBtn').onclick = async () => {
+  const k = $('keyBox').textContent;
+  try { await navigator.clipboard.writeText(k); toast('Key copied'); }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = k; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); toast('Key copied');
+  }
+};
+$('tgBtn').onclick = () => { if (TELEGRAM) window.location.href = TELEGRAM; };
+
+paint();
+setInterval(paint, 1000);
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
